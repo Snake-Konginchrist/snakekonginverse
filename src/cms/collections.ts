@@ -1,5 +1,5 @@
 import { cmsLabel } from './labels';
-import type { CollectionConfig } from 'payload';
+import { ValidationError, type CollectionConfig } from 'payload';
 import { authenticated, editorialAccess, publicRead } from './access';
 import { pageBlocks } from './blocks';
 import { seo, validLink, validPagePath, validSlug } from './fields';
@@ -79,6 +79,19 @@ export const Pages: CollectionConfig = {
 /** 内容实体与 Pages 分离，首页、列表和详情共享同一份已发布内容。 */
 export const Entries: CollectionConfig = {
   slug: 'entries',
+  hooks: {
+    beforeValidate: [
+      ({ data, originalDoc }) => {
+        const kind = data?.kind ?? originalDoc?.kind,
+          slug = data?.slug ?? originalDoc?.slug;
+        if (kind === 'creations' && ['comics', 'artworks'].includes(slug))
+          throw new ValidationError({
+            errors: [{ path: 'slug', message: '此访问路径已由漫画或画廊使用。' }],
+          });
+        return data;
+      },
+    ],
+  },
   labels: { singular: cmsLabel('作品 / 文章'), plural: cmsLabel('作品与文章') },
   admin: {
     useAsTitle: 'title',

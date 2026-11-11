@@ -14,6 +14,7 @@ import '@fontsource-variable/noto-serif-jp';
 import '@fontsource-variable/google-sans';
 import '@/styles/tokens.css';
 import '@/styles/novels.css';
+import '@/styles/drawings.css';
 
 export const dynamic = 'force-dynamic';
 export function generateStaticParams() {

@@ -400,5 +400,25 @@
     "previous": "Anterior",
     "next": "Siguiente",
     "end": "Fin de los capítulos publicados"
+  },
+  "drawings": {
+    "comics": "Cómics",
+    "artworks": "Galería",
+    "recent": "Publicaciones recientes",
+    "all": "Ver todo",
+    "original": "Originales",
+    "adapted": "Adaptaciones",
+    "empty": "Aún no hay obras publicadas.",
+    "creations": "Creaciones",
+    "adaptations": "Adaptaciones al cómic",
+    "relatedArt": "Ilustraciones relacionadas",
+    "source": "Novela original",
+    "mode": "Modo de lectura",
+    "single": "Una página",
+    "double": "Dos páginas",
+    "strip": "Desplazamiento vertical",
+    "zoom": "Ampliar",
+    "page": "Página",
+    "nextEpisode": "Siguiente episodio"
   }
 }

@@ -400,5 +400,25 @@
     "previous": "Anterior",
     "next": "Seguinte",
     "end": "Fim dos capítulos publicados"
+  },
+  "drawings": {
+    "comics": "Quadrinhos",
+    "artworks": "Galeria",
+    "recent": "Publicações recentes",
+    "all": "Ver tudo",
+    "original": "Originais",
+    "adapted": "Adaptações",
+    "empty": "Nenhuma obra publicada ainda.",
+    "creations": "Criações",
+    "adaptations": "Adaptações em quadrinhos",
+    "relatedArt": "Ilustrações relacionadas",
+    "source": "Romance original",
+    "mode": "Modo de leitura",
+    "single": "Página única",
+    "double": "Página dupla",
+    "strip": "Rolagem vertical",
+    "zoom": "Ampliar",
+    "page": "Página",
+    "nextEpisode": "Próximo episódio"
   }
 }

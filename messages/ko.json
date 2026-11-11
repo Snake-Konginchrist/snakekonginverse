@@ -400,5 +400,25 @@
     "previous": "이전 장",
     "next": "다음 장",
     "end": "마지막 공개 장입니다"
+  },
+  "drawings": {
+    "comics": "만화",
+    "artworks": "갤러리",
+    "recent": "최근 공개작",
+    "all": "전체 보기",
+    "original": "창작 만화",
+    "adapted": "소설 원작",
+    "empty": "아직 공개된 작품이 없습니다.",
+    "creations": "창작",
+    "adaptations": "각색 만화",
+    "relatedArt": "관련 그림",
+    "source": "원작 소설",
+    "mode": "읽기 모드",
+    "single": "한 쪽",
+    "double": "두 쪽",
+    "strip": "세로 스크롤",
+    "zoom": "확대 및 축소",
+    "page": "페이지",
+    "nextEpisode": "다음 화"
   }
 }

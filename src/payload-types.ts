@@ -73,6 +73,10 @@ export interface Config {
     media: Media;
     novels: Novel;
     chapters: Chapter;
+    drawings: Drawing;
+    comics: Comic;
+    episodes: Episode;
+    artworks: Artwork;
     'novel-view-totals': NovelViewTotal;
     'novel-view-visits': NovelViewVisit;
     'payload-kv': PayloadKv;
@@ -88,6 +92,10 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     novels: NovelsSelect<false> | NovelsSelect<true>;
     chapters: ChaptersSelect<false> | ChaptersSelect<true>;
+    drawings: DrawingsSelect<false> | DrawingsSelect<true>;
+    comics: ComicsSelect<false> | ComicsSelect<true>;
+    episodes: EpisodesSelect<false> | EpisodesSelect<true>;
+    artworks: ArtworksSelect<false> | ArtworksSelect<true>;
     'novel-view-totals': NovelViewTotalsSelect<false> | NovelViewTotalsSelect<true>;
     'novel-view-visits': NovelViewVisitsSelect<false> | NovelViewVisitsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -353,6 +361,98 @@ export interface Chapter {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "drawings".
+ */
+export interface Drawing {
+  id: number;
+  digest?: string | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    thumb?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "comics".
+ */
+export interface Comic {
+  id: number;
+  title: string;
+  slug: string;
+  description?: string | null;
+  publishedAt?: string | null;
+  cover?: (number | null) | Drawing;
+  novel?: (number | null) | Novel;
+  direction: 'ltr' | 'rtl' | 'strip';
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "episodes".
+ */
+export interface Episode {
+  id: number;
+  comic: number | Comic;
+  title: string;
+  slug: string;
+  position: number;
+  publishedAt?: string | null;
+  pages: {
+    slug: string;
+    image: number | Drawing;
+    alt?: string | null;
+    spread?: boolean | null;
+    id?: string | null;
+  }[];
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "artworks".
+ */
+export interface Artwork {
+  id: number;
+  title: string;
+  slug: string;
+  description?: string | null;
+  publishedAt?: string | null;
+  novel?: (number | null) | Novel;
+  comic?: (number | null) | Comic;
+  pages: {
+    slug: string;
+    image: number | Drawing;
+    alt?: string | null;
+    id?: string | null;
+  }[];
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "novel-view-totals".
  */
 export interface NovelViewTotal {
@@ -419,6 +519,22 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'chapters';
         value: number | Chapter;
+      } | null)
+    | ({
+        relationTo: 'drawings';
+        value: number | Drawing;
+      } | null)
+    | ({
+        relationTo: 'comics';
+        value: number | Comic;
+      } | null)
+    | ({
+        relationTo: 'episodes';
+        value: number | Episode;
+      } | null)
+    | ({
+        relationTo: 'artworks';
+        value: number | Artwork;
       } | null)
     | ({
         relationTo: 'novel-view-totals';
@@ -647,6 +763,102 @@ export interface ChaptersSelect<T extends boolean = true> {
   title?: T;
   position?: T;
   markdown?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "drawings_select".
+ */
+export interface DrawingsSelect<T extends boolean = true> {
+  digest?: T;
+  prefix?: T;
+  _objectKey?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+  sizes?:
+    | T
+    | {
+        thumb?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+      };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "comics_select".
+ */
+export interface ComicsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  description?: T;
+  publishedAt?: T;
+  cover?: T;
+  novel?: T;
+  direction?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "episodes_select".
+ */
+export interface EpisodesSelect<T extends boolean = true> {
+  comic?: T;
+  title?: T;
+  slug?: T;
+  position?: T;
+  publishedAt?: T;
+  pages?:
+    | T
+    | {
+        slug?: T;
+        image?: T;
+        alt?: T;
+        spread?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "artworks_select".
+ */
+export interface ArtworksSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  description?: T;
+  publishedAt?: T;
+  novel?: T;
+  comic?: T;
+  pages?:
+    | T
+    | {
+        slug?: T;
+        image?: T;
+        alt?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   _status?: T;

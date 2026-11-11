@@ -400,5 +400,25 @@
     "previous": "上一章",
     "next": "下一章",
     "end": "已讀至最新章節"
+  },
+  "drawings": {
+    "comics": "漫畫",
+    "artworks": "畫廊",
+    "recent": "最近發表",
+    "all": "查看全部",
+    "original": "原創",
+    "adapted": "小說改編",
+    "empty": "暫無已發表作品。",
+    "creations": "創作",
+    "adaptations": "改編漫畫",
+    "relatedArt": "相關畫作",
+    "source": "原作小說",
+    "mode": "閱讀方式",
+    "single": "單頁",
+    "double": "雙頁",
+    "strip": "連續捲動",
+    "zoom": "縮放",
+    "page": "選頁",
+    "nextEpisode": "下一話"
   }
 }

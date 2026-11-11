@@ -400,5 +400,25 @@
     "previous": "前の章",
     "next": "次の章",
     "end": "公開済みの章はここまでです"
+  },
+  "drawings": {
+    "comics": "漫画",
+    "artworks": "ギャラリー",
+    "recent": "最近の作品",
+    "all": "すべて見る",
+    "original": "オリジナル",
+    "adapted": "小説原作",
+    "empty": "公開作品はまだありません。",
+    "creations": "創作",
+    "adaptations": "コミカライズ",
+    "relatedArt": "関連イラスト",
+    "source": "原作小説",
+    "mode": "表示形式",
+    "single": "単ページ",
+    "double": "見開き",
+    "strip": "縦スクロール",
+    "zoom": "拡大・縮小",
+    "page": "ページ選択",
+    "nextEpisode": "次の話"
   }
 }

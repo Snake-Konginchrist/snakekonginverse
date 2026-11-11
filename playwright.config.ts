@@ -8,6 +8,7 @@ export default defineConfig({
   testDir: './tests/e2e',
   use: {
     baseURL,
+    channel: process.env.PLAYWRIGHT_CHANNEL,
     trace: 'retain-on-failure',
   },
   projects: [

@@ -400,5 +400,25 @@
     "previous": "Previous",
     "next": "Next",
     "end": "End of available chapters"
+  },
+  "drawings": {
+    "comics": "Comics",
+    "artworks": "Gallery",
+    "recent": "Recently published",
+    "all": "View all",
+    "original": "Original",
+    "adapted": "Adaptations",
+    "empty": "No published works yet.",
+    "creations": "Creations",
+    "adaptations": "Comic adaptations",
+    "relatedArt": "Related artwork",
+    "source": "Original novel",
+    "mode": "Reading mode",
+    "single": "Single page",
+    "double": "Two pages",
+    "strip": "Vertical scroll",
+    "zoom": "Zoom",
+    "page": "Page",
+    "nextEpisode": "Next episode"
   }
 }

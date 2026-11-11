@@ -11,6 +11,7 @@ Snake Konginchrist（斯黄）的个人主页，展示产品、研究、小说�
 - **个人主页**：首页、实践、求索、创作、行记和关于页面，包含项目展示、社交入口与联系方式。
 - **内容管理**：Payload CMS 后台，支持作品与文章、可组合页面、草稿、认证预览和版本历史。
 - **小说阅读**：封面书架、书籍目录、章节导航，支持 Markdown、GFM 表格和 LaTeX 公式；可从本地批量导入章节。
+- **漫画和画廊**支持分页和条漫阅读、小说改编互链，以及单张或成组画作。可在后台发布，也可通过 CLI 批量导入带署名的阅读图。
 - **十种语言**：默认英文，按浏览器语言自动匹配，也支持手动选择并保存偏好。内容翻译由作者维护，小说保留原文。
 - **阅读体验**：响应式布局、深浅色主题、键盘焦点与跳转正文入口。
 - **自托管**：PostgreSQL、Cloudflare R2，以及 Node.js + systemd + Nginx 部署；可配置 GitHub Actions 自动发布。
@@ -20,7 +21,7 @@ Snake Konginchrist（斯黄）的个人主页，展示产品、研究、小说�
 
 ## 技术栈
 
-Next.js 16.4.5、React 19.3、TypeScript 7、Tailwind CSS 4.3、Payload CMS 3.93.0、Lexical、PostgreSQL 和 Cloudflare R2。使用 pnpm、Oxlint、Prettier 与 Playwright。
+Next.js 16.4.6、React 19.3、TypeScript 7、Tailwind CSS 4.3、Payload CMS 3.93.0、Lexical、PostgreSQL 和 Cloudflare R2。使用 pnpm、Oxlint、Prettier 与 Playwright。
 
 依赖版本以 `package.json` 和 `pnpm-lock.yaml` 为准；GraphQL 保持在 Payload 支持的 16.x。
 
@@ -80,6 +81,7 @@ pnpm dev
 
 - [模板定制指南](docs/CUSTOMIZATION.md)：品牌、文案、页面、图片与配置位置。
 - [小说导入指南](docs/NOVELS.md)：一章一个 Markdown 文件，生成稳定清单并批量导入。
+- [漫画和画廊发布指南](docs/DRAWINGS.md)，包含后台发布、批量导入、阅读模式与画稿保护。
 - [开发与调试](DEVELOPMENT.md)：本地运行、数据库迁移和常见问题。
 - [贡献指南](CONTRIBUTING.md)：改动范围、生成文件与验证要求。
 

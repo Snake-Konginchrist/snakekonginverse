@@ -400,5 +400,25 @@
     "previous": "上一章",
     "next": "下一章",
     "end": "已读至最新章节"
+  },
+  "drawings": {
+    "comics": "漫画",
+    "artworks": "画廊",
+    "recent": "最近发表",
+    "all": "查看全部",
+    "original": "原创",
+    "adapted": "小说改编",
+    "empty": "暂无已发表作品。",
+    "creations": "创作",
+    "adaptations": "改编漫画",
+    "relatedArt": "相关画作",
+    "source": "原作小说",
+    "mode": "阅读方式",
+    "single": "单页",
+    "double": "双页",
+    "strip": "连续滚动",
+    "zoom": "缩放",
+    "page": "选页",
+    "nextEpisode": "下一话"
   }
 }

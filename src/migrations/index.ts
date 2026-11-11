@@ -8,6 +8,7 @@ import * as migration_20261006_220000_common_locales from './20261006_220000_com
 import * as migration_20261104_172842 from './20261104_172842';
 import * as migration_20261104_185055_novel_publication_dates from './20261104_185055_novel_publication_dates';
 import * as migration_20261104_194515_novel_views from './20261104_194515_novel_views';
+import * as migration_20261111_074648_visual_works from './20261111_074648_visual_works';
 
 export const migrations = [
   {
@@ -58,6 +59,11 @@ export const migrations = [
   {
     up: migration_20261104_194515_novel_views.up,
     down: migration_20261104_194515_novel_views.down,
-    name: '20261104_194515_novel_views'
+    name: '20261104_194515_novel_views',
+  },
+  {
+    up: migration_20261111_074648_visual_works.up,
+    down: migration_20261111_074648_visual_works.down,
+    name: '20261111_074648_visual_works'
   },
 ];

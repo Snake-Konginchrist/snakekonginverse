@@ -13,6 +13,7 @@ The detailed guides linked below are currently written in Chinese.
 - **Personal website**: home, practice, inquiry, creations, journal, and about pages, with project showcases, social links, and contact information.
 - **Content management**: a Payload CMS dashboard for projects, articles, composable pages, drafts, authenticated previews, and version history.
 - **Novel reader**: a bookshelf with covers, book directories, chapter navigation, Markdown, GFM tables, and LaTeX formulas. Import chapters in bulk from local Markdown files.
+- **Comics and gallery** support paged or continuous reading, original novel links and standalone artwork. The CMS and folder importers publish watermarked reading copies.
 - **Ten languages**: English by default, automatic browser language detection, and a persistent manual language selection. Authors maintain content translations; novels retain their original language.
 - **Reading experience**: responsive layouts, light and dark themes, keyboard focus indicators, and a skip-to-content link.
 - **Self-hosting**: PostgreSQL, Cloudflare R2, and deployment with Node.js, systemd, and Nginx. Optional GitHub Actions deployment is included.
@@ -22,7 +23,7 @@ Site search, comments, public registration, automatic URL redirects, and email d
 
 ## Tech stack
 
-Next.js 16.4.5, React 19.3, TypeScript 7, Tailwind CSS 4.3, Payload CMS 3.93.0, Lexical, PostgreSQL, and Cloudflare R2. Development tools include pnpm, Oxlint, Prettier, and Playwright.
+Next.js 16.4.6, React 19.3, TypeScript 7, Tailwind CSS 4.3, Payload CMS 3.93.0, Lexical, PostgreSQL, and Cloudflare R2. Development tools include pnpm, Oxlint, Prettier, and Playwright.
 
 `package.json` and `pnpm-lock.yaml` define the dependency versions. GraphQL stays on the Payload-compatible 16.x release line.
 
@@ -82,6 +83,7 @@ To reuse the template, replace the brand, personal information, social accounts,
 
 - [Customization](docs/CUSTOMIZATION.md): where to edit branding, text, pages, images, and settings.
 - [Novel import](docs/NOVELS.md): one Markdown file per chapter, a persistent manifest, and bulk import.
+- [Comic and gallery publishing](docs/DRAWINGS.md) covers the CMS, bulk import, reading modes and watermarked images.
 - [Development and debugging](DEVELOPMENT.md): local execution, database migrations, and troubleshooting.
 - [Contributing](CONTRIBUTING.md): change scope, generated files, and verification requirements.
 

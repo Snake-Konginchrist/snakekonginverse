@@ -1,3 +1,4 @@
+import { Related } from '@/components/drawings/archive';
 import { WordCount } from '@/components/novels/word-count';
 import { cms } from '@/lib/content';
 import { ViewCount } from '@/components/novels/view-count';
@@ -86,6 +87,8 @@ export default async function NovelPage({ params }: Props) {
           ))}
         </ol>
       </section>
+      <Related kind="comics" where={{ novel: { equals: book.id } }} />
+      <Related kind="artworks" where={{ novel: { equals: book.id } }} />
     </div>
   );
 }
