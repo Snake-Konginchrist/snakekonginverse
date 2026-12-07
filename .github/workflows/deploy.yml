@@ -13,7 +13,12 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # 先在 GitHub 上完成无数据库检查，失败时不连接服务器。
+  check:
+    uses: ./.github/workflows/check.yml
+
   deploy:
+    needs: check
     if: github.ref == 'refs/heads/main' && vars.DEPLOY_SERVICE != '' && vars.DEPLOY_HEALTH_URL != ''
     runs-on: ubuntu-latest
     timeout-minutes: 45

@@ -352,6 +352,10 @@ export interface Chapter {
   title: string;
   position: number;
   /**
+   * 保存时根据正文自动计算。
+   */
+  wordCount?: number | null;
+  /**
    * 支持 Markdown、$行内公式$ 和 $$独立公式$$。
    */
   markdown: string;
@@ -762,6 +766,7 @@ export interface ChaptersSelect<T extends boolean = true> {
   slug?: T;
   title?: T;
   position?: T;
+  wordCount?: T;
   markdown?: T;
   updatedAt?: T;
   createdAt?: T;

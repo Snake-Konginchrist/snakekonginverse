@@ -1,4 +1,10 @@
-import type { CollectionConfig, AccessResult } from 'payload';
+import type {
+  AccessResult,
+  CollectionBeforeChangeHook,
+  CollectionConfig,
+  FieldAccess,
+} from 'payload';
+import { countNovelWords } from '../lib/word-count';
 import { editorialAccess } from './access';
 import { validSlug } from './fields';
 import { preservePublicationDate } from './publication-date';
@@ -24,6 +30,14 @@ export const Novels: CollectionConfig = {
     { name: 'language', type: 'text', required: true, defaultValue: 'zh-CN' },
     { name: 'completed', type: 'checkbox', defaultValue: false },
   ],
+};
+
+const signedIn: FieldAccess = ({ req }) => Boolean(req.user);
+/** 部分更新未带正文时按原正文计数，字数始终与当前保存的正文一致。 */
+export const storeWordCount: CollectionBeforeChangeHook = ({ data, originalDoc }) => {
+  const markdown = typeof data.markdown === 'string' ? data.markdown : originalDoc?.markdown;
+  if (typeof markdown === 'string') data.wordCount = countNovelWords(markdown);
+  return data;
 };
 
 export const Chapters: CollectionConfig = {
@@ -55,7 +69,7 @@ export const Chapters: CollectionConfig = {
     },
   },
   versions: { drafts: true, maxPerDoc: 20 },
-  hooks: { beforeChange: [preservePublicationDate] },
+  hooks: { beforeChange: [preservePublicationDate, storeWordCount] },
   indexes: [{ fields: ['novel', 'slug'], unique: true }],
   fields: [
     {
@@ -69,9 +83,17 @@ export const Chapters: CollectionConfig = {
     { name: 'title', type: 'text', required: true },
     { name: 'position', type: 'number', required: true, min: 0 },
     {
+      name: 'wordCount',
+      type: 'number',
+      label: '字数',
+      admin: { readOnly: true, description: '保存时根据正文自动计算。' },
+    },
+    {
       name: 'markdown',
       type: 'textarea',
       required: true,
+      // 公开正文只由服务端阅读页输出；REST 与 GraphQL 不向未登录请求返回全文。
+      access: { read: signedIn },
       admin: { description: '支持 Markdown、$行内公式$ 和 $$独立公式$$。' },
     },
   ],

@@ -26,7 +26,7 @@ pnpm format:check
 pnpm build
 ```
 
-文档修改检查格式、路径与命令即可。前台交互改动补充桌面和手机验证；数据模型或权限改动应在专用数据库中验证迁移与访问边界。可用的浏览器与 CMS 集成命令见 [README](README.zh-CN.md#常用命令)。
+Pull Request 会在 GitHub Actions 中自动运行 `pnpm check` 与 `pnpm format:check`；`pnpm build` 及依赖数据库、R2 的验证仍需在本机完成。文档修改检查格式、路径与命令即可。前台交互改动补充桌面和手机验证；数据模型或权限改动应在专用数据库中验证迁移与访问边界。可用的浏览器与 CMS 集成命令见 [README](README.zh-CN.md#常用命令)。
 
 如果修改 Payload 相关配置：
 

@@ -5,7 +5,7 @@ import { PublicationDate } from '@/components/novels/publication-date';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
-import { getNovel, getChapters } from '@/lib/novels';
+import { getNovel, getChapter, getChapterBody, getChapters } from '@/lib/novels';
 import { cms } from '@/lib/content';
 import { NovelMarkdown } from '@/components/novels/markdown';
 
@@ -14,15 +14,7 @@ async function load(params: Props['params']) {
   const path = await params;
   const book = await getNovel(path.book);
   if (!book) notFound();
-  const result = await (
-    await cms()
-  ).find({
-    collection: 'chapters',
-    where: { and: [{ novel: { equals: book.id } }, { slug: { equals: path.chapter } }] },
-    overrideAccess: false,
-    limit: 1,
-  });
-  const chapter = result.docs[0];
+  const chapter = await getChapter(book.id, path.chapter);
   if (!chapter) notFound();
   return { book, chapter };
 }
@@ -35,6 +27,8 @@ export async function generateMetadata({ params }: Props) {
 }
 export default async function ChapterPage({ params }: Props) {
   const { book, chapter } = await load(params);
+  const markdown = await getChapterBody(chapter.id);
+  if (markdown === null) notFound();
   const { docs } = await getChapters(book.id);
   const index = docs.findIndex((item) => item.id === chapter.id);
   const t = await getTranslations('novels');
@@ -52,7 +46,7 @@ export default async function ChapterPage({ params }: Props) {
         </p>
         <h1>{chapter.title}</h1>
         <PublicationDate value={chapter.publishedAt} />
-        <WordCount markdown={chapter.markdown} />
+        <WordCount count={chapter.wordCount} />
         <ViewCount
           key={chapter.id}
           initial={counts[`chapter:${chapter.id}`] ?? 0}
@@ -61,7 +55,7 @@ export default async function ChapterPage({ params }: Props) {
         />
         <div className="novel-divider">✳</div>
       </header>
-      <NovelMarkdown text={chapter.markdown} />
+      <NovelMarkdown text={markdown} />
       <p className="novel-rights">{t('rights')}</p>
       <nav className="novel-reader-nav novel-bottom" aria-label={t('navigation')}>
         {docs[index - 1] ? (

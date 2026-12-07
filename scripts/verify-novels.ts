@@ -172,8 +172,13 @@ try {
   passed('Published pages render publication dates and inline/block formulas');
   await writeFile(resolve(folder, '001.md'), firstText + '\n仅在草稿中新增的标记\n');
   await cli();
-  const publishedChapter = await json(`chapters/${chapters[0].id}`, false);
+  // 未登录接口不返回正文；登录后不带 draft 读取的仍是已发布版本。
+  const publishedChapter = await json(`chapters/${chapters[0].id}`);
   assert.ok(!publishedChapter.markdown.includes('仅在草稿中新增的标记'));
+  assert.ok(publishedChapter.wordCount > 0);
+  const anonymousChapter = await json(`chapters/${chapters[0].id}`, false);
+  assert.equal(anonymousChapter.markdown, undefined);
+  assert.equal(anonymousChapter.wordCount, publishedChapter.wordCount);
   assert.ok(
     (await json(`chapters/${chapters[0].id}?draft=true`)).markdown.includes('仅在草稿中新增的标记'),
   );
@@ -181,6 +186,7 @@ try {
   assert.equal((await json(`chapters/${chapters[0].id}?draft=true`)).publishedAt, historicalDate);
   assert.equal((await json(`novels/${bookId}?draft=true`)).publishedAt, firstBook.publishedAt);
   passed('Reimporting as draft preserves public text and book/chapter publication dates');
+  passed('Anonymous chapter API omits Markdown while stored word counts stay public');
   await writeFile(resolve(folder, '001.md'), firstText);
   await cli('--publish');
   manifest.chapters.pop();

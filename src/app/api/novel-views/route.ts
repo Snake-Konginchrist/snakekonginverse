@@ -2,10 +2,21 @@ import { NextRequest, NextResponse } from 'next/server';
 import { cms } from '@/lib/content';
 import { newVisitor, validVisitor, visitorCookie } from '@/lib/novel-view-identity';
 import { recordView } from '@/lib/novel-views';
+import { clientKey, takeToken } from '@/lib/rate-limit';
+
+// 阅读量是同源页面的软统计：单一来源每分钟最多 60 次记录，每天最多领取 200 个新访客标识，
+// 清除 Cookie 反复刷新无法无限累加。
+const requestLimit = { count: 60, window: 60_000 };
+// 上限留给学校、公司和手机运营商共用出口 IP 的真实新读者；只影响计数，不影响阅读。
+const visitorLimit = { count: 200, window: 86_400_000 };
+const tooMany = () =>
+  new NextResponse(null, { status: 429, headers: { 'Cache-Control': 'no-store' } });
 
 export async function POST(request: NextRequest) {
   if (request.headers.get('sec-fetch-site') === 'cross-site' || !sameOrigin(request))
     return new NextResponse(null, { status: 403 });
+  const client = clientKey(request.headers);
+  if (!takeToken(`views:${client}`, requestLimit.count, requestLimit.window)) return tooMany();
   let body;
   try {
     body = await request.json();
@@ -45,6 +56,7 @@ export async function POST(request: NextRequest) {
   const secret = payload.secret;
   const visitor = request.cookies.get(visitorCookie)?.value;
   if (!validVisitor(visitor, secret)) {
+    if (!takeToken(`visitor:${client}`, visitorLimit.count, visitorLimit.window)) return tooMany();
     const response = NextResponse.json(
       { retry: true },
       { headers: { 'Cache-Control': 'no-store' } },

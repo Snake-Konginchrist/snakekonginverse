@@ -68,6 +68,18 @@ pnpm exec next typegen
 pnpm check
 pnpm build
 
+# R2 备份不依赖服务停止：先在服务运行时增量复制大部分对象，停服后只补齐期间新增的变化。
+previous_r2=''
+while IFS= read -r name; do
+  [[ $name =~ ^[0-9]{8}T[0-9]{6}Z-[a-f0-9]{12}-[0-9]+$ && $name != "$stamp" ]] || continue
+  if [[ -f $root/backups/$name/r2/manifest.json ]]; then
+    previous_r2="$root/backups/$name/r2"
+    break
+  fi
+done < <(find "$root/backups" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort -r)
+node deploy/runtime-config.mjs run "$app" exec node deploy/r2-storage.mjs backup \
+  "$backup/r2-staging" ${previous_r2:+"$previous_r2"}
+
 stopped=0
 migration_started=0
 finish() {
@@ -85,7 +97,9 @@ trap finish EXIT
 sudo -n /usr/bin/systemctl stop "$service"
 stopped=1
 node deploy/runtime-config.mjs backup "$app" "$backup/database.dump"
-node deploy/runtime-config.mjs run "$app" exec node deploy/r2-storage.mjs backup "$backup/r2"
+node deploy/runtime-config.mjs run "$app" exec node deploy/r2-storage.mjs backup \
+  "$backup/r2" "$backup/r2-staging"
+rm -rf -- "$backup/r2-staging"
 printf '%s\n' "$revision" > "$release/DEPLOYED_COMMIT"
 migration_started=1
 node deploy/runtime-config.mjs run "$app" db:migrate --yes

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { newVisitor, validVisitor, visitKey } from '../../src/lib/novel-view-identity';
+import { purgeDue } from '../../src/lib/novel-views';
 test('访客签名拒绝伪造，按上海日期和页面独立去重', () => {
   const token = newVisitor('test-secret');
   assert.ok(validVisitor(token, 'test-secret'));
@@ -17,4 +18,12 @@ test('访客签名拒绝伪造，按上海日期和页面独立去重', () => {
     visitKey(newVisitor('test-secret'), 'novel:1', morning),
     visitKey(token, 'novel:1', morning),
   );
+});
+
+test('过期去重记录每小时最多清理一次，不在每次阅读时执行', () => {
+  const now = Date.now() + 10 * 3_600_000;
+  assert.ok(purgeDue(now));
+  assert.equal(purgeDue(now + 1), false);
+  assert.equal(purgeDue(now + 3_599_999), false);
+  assert.ok(purgeDue(now + 3_600_000));
 });

@@ -33,7 +33,11 @@ export default function proxy(request: NextRequestType) {
   const headers = new Headers(request.headers);
   headers.set('X-NEXT-INTL-LOCALE', locale);
   headers.set('X-SK-INTERNAL-LOCALE', '1');
-  return NextResponse.rewrite(internal, { request: { headers } });
+  const response = NextResponse.rewrite(internal, { request: { headers } });
+  // 同一公开 URL 按 Cookie 与浏览器语言返回不同译文。Next.js 渲染页面时会覆盖这里设置的 Vary，
+  // 所以 Vary: Accept-Language, Cookie 由 deploy/snakekongin.com.conf 在 Nginx 层声明。
+  response.headers.set('Content-Language', locale);
+  return response;
 }
 
 export const config = {

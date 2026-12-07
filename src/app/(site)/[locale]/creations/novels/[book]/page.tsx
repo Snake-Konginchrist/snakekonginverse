@@ -77,7 +77,7 @@ export default async function NovelPage({ params }: Props) {
                   <span className="novel-chapter-title">{chapter.title}</span>
                   <span className="novel-chapter-meta">
                     <PublicationDate value={chapter.publishedAt} />
-                    <WordCount markdown={chapter.markdown} />
+                    <WordCount count={chapter.wordCount} />
                     <ViewCount initial={counts[`chapter:${chapter.id}`] ?? 0} />
                   </span>
                 </span>

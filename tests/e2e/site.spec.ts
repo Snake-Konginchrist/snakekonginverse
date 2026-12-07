@@ -63,3 +63,27 @@ test('英语导航在桌面和手机使用相同译文，SEO 摘要有内容', a
   await expect(description).toHaveAttribute('content', /\S.{20,}/);
   await expect(description).not.toHaveAttribute('content', 'EXPLORE');
 });
+
+// Vary 由 Nginx 补充（Next.js 会覆盖应用设置的值），直连 Node 时只验证 Content-Language。
+test('同一公开 URL 按语言返回译文时声明 Content-Language', async ({ request }) => {
+  const response = await request.get('/', { headers: { 'Accept-Language': 'ja' } });
+  expect(response.status()).toBe(200);
+  const language = response.headers()['content-language'];
+  expect(language).toBeTruthy();
+  expect(await response.text()).toContain(`<html lang="${language}"`);
+});
+
+test('小说正文只由阅读页输出，公开接口不返回全文', async ({ request }) => {
+  const response = await request.get('/api/chapters?limit=5&depth=1');
+  expect(response.status()).toBe(200);
+  const { docs } = await response.json();
+  for (const chapter of docs) {
+    expect(chapter).not.toHaveProperty('markdown');
+    expect(typeof chapter.wordCount).toBe('number');
+  }
+  const chapter = docs[0];
+  if (!chapter || typeof chapter.novel !== 'object') return;
+  const page = await request.get(`/creations/novels/${chapter.novel.slug}/${chapter.slug}`);
+  expect(page.status()).toBe(200);
+  expect(await page.text()).toMatch(/class="novel-prose"[^>]*>\s*<[a-z]/);
+});

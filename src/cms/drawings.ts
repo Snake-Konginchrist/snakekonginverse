@@ -3,17 +3,29 @@ import { parse } from 'node:path';
 import { readingCopy } from '../lib/reading-image';
 import { APIError, type Access, type CollectionConfig } from 'payload';
 import { authenticated } from './access';
+import {
+  cachedDrawingVisibility,
+  drawingVisibilityHooks,
+  rememberDrawingVisibility,
+} from './drawing-visibility';
+
 const readDrawing: Access = async ({ req, data, isReadingStaticFile }) => {
   if (req.user) return true;
   if (!isReadingStaticFile || typeof data?.filename !== 'string') return false;
+  const cached = cachedDrawingVisibility(data.filename);
+  if (cached !== undefined) return cached === false ? false : { id: { equals: cached } };
+  const visible = await publicDrawing(req, data.filename);
+  rememberDrawingVisibility(data.filename, visible);
+  return visible === false ? false : { id: { equals: visible } };
+};
+
+/** 返回被已发布作品引用的画稿 ID；草稿或已下架作品独有的图片返回 false。 */
+async function publicDrawing(req: Parameters<Access>[0]['req'], filename: string) {
   const asset = await req.payload.db.findOne({
     collection: 'drawings',
     req,
     where: {
-      or: [
-        { filename: { equals: data.filename } },
-        { 'sizes.thumb.filename': { equals: data.filename } },
-      ],
+      or: [{ filename: { equals: filename } }, { 'sizes.thumb.filename': { equals: filename } }],
     },
   });
   if (!asset) return false;
@@ -38,8 +50,8 @@ const readDrawing: Access = async ({ req, data, isReadingStaticFile }) => {
       req,
     }),
   ]);
-  return visible.some((result) => result.totalDocs > 0) ? { id: linked } : false;
-};
+  return visible.some((result) => result.totalDocs > 0) ? (asset.id as number) : false;
+}
 
 export const Drawings: CollectionConfig = {
   slug: 'drawings',
@@ -55,12 +67,14 @@ export const Drawings: CollectionConfig = {
     mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/avif'],
     imageSizes: [{ name: 'thumb', width: 480, withoutEnlargement: true }],
     modifyResponseHeaders: ({ headers }) => {
-      headers.set('Cache-Control', 'private, no-store');
+      // 阅读图文件名含内容摘要，不会原地改写；只允许读者浏览器短时缓存，翻页回看不再重复核验。
+      headers.set('Cache-Control', 'private, max-age=3600');
       headers.set('Cross-Origin-Resource-Policy', 'same-origin');
       return headers;
     },
   },
   hooks: {
+    ...drawingVisibilityHooks,
     beforeOperation: [
       async ({ operation, req, args, overrideAccess }) => {
         if (operation !== 'create') return;

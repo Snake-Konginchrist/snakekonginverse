@@ -2,6 +2,7 @@ import type { CollectionConfig, Field, ArrayField, AccessResult, TextField } fro
 import { editorialAccess } from './access';
 import { validSlug } from './fields';
 import { preservePublicationDate } from './publication-date';
+import { drawingVisibilityHooks } from './drawing-visibility';
 import { randomUUID } from 'node:crypto';
 
 const stableSlug = (prefix: string): TextField => ({
@@ -49,7 +50,8 @@ const base = {
   admin: { group: '创作', useAsTitle: 'title' },
   access: editorialAccess,
   versions: { drafts: true, maxPerDoc: 20 },
-  hooks: { beforeChange: [preservePublicationDate] },
+  // 发布状态与画页引用决定公开图片可见性，变更后清空核验缓存。
+  hooks: { beforeChange: [preservePublicationDate], ...drawingVisibilityHooks },
 };
 export const Comics: CollectionConfig = {
   ...base,

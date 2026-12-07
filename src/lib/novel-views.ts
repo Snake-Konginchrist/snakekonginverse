@@ -2,6 +2,16 @@ import { sql } from '@payloadcms/db-postgres';
 import type { Payload } from 'payload';
 import { visitKey } from './novel-view-identity';
 
+const purgeKey = Symbol.for('snakekonginverse.novelViewPurge');
+const purgeInterval = 60 * 60_000;
+/** 去重记录只需保留两天；每个进程最多每小时清理一次，不在每次阅读时扫描旧记录。 */
+export function purgeDue(now = Date.now()) {
+  const shared = globalThis as typeof globalThis & { [purgeKey]?: number };
+  if ((shared[purgeKey] ?? 0) > now) return false;
+  shared[purgeKey] = now + purgeInterval;
+  return true;
+}
+
 export async function viewCounts(payload: Payload, targets: string[]) {
   if (!targets.length) return {} as Record<string, number>;
   const values = sql.join(
@@ -27,8 +37,9 @@ export async function recordView(payload: Payload, visitor: string, targets: str
       ON CONFLICT (target) DO UPDATE SET views = novel_view_totals.views + 1, updated_at = now()
     `);
   }
-  await payload.db.drizzle.execute(
-    sql`DELETE FROM novel_view_visits WHERE created_at < now() - interval '2 days'`,
-  );
+  if (purgeDue())
+    await payload.db.drizzle.execute(
+      sql`DELETE FROM novel_view_visits WHERE created_at < now() - interval '2 days'`,
+    );
   return viewCounts(payload, targets);
 }
