@@ -9,6 +9,9 @@
   --line: #ded9ce;
   --accent: #ad1421;
   --accent-soft: #f4e5df;
+  /* 强调色背景上的文字：浅色主题深红配白字，深色主题浅珊瑚红配深字。 */
+  --on-accent: #ffffff;
+  color-scheme: light;
   --font-body: 'Google Sans Variable', 'Noto Serif SC Variable', serif;
   --font-display: 'Google Sans Variable', 'Noto Serif SC Variable', serif;
   --font-mono: 'Google Sans Variable', sans-serif;
@@ -21,6 +24,8 @@
   --line: #41413a;
   --accent-soft: #44292a;
   --accent: #ed7b73;
+  --on-accent: #191a18;
+  color-scheme: dark;
 }
 @layer base {
   * {
@@ -52,7 +57,7 @@
   }
   ::selection {
     background: var(--accent);
-    color: white;
+    color: var(--on-accent);
   }
   :focus-visible {
     outline: 3px solid var(--accent);

@@ -2,27 +2,28 @@
 
 import { useTranslations } from 'next-intl';
 import { Moon, Sun } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
+import { THEME_STORAGE_KEY } from '@/lib/theme';
 
-const STORAGE_KEY = 'snakekonginverse-theme';
+const listeners = new Set<() => void>();
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+// 主题已由 <head> 内联脚本在首帧前写入 <html data-theme>，这里只读取，不再在挂载后切换。
+const isDark = () => document.documentElement.dataset.theme === 'dark';
 
 export function ThemeToggle() {
   const t = useTranslations('theme');
-  const [dark, setDark] = useState(false);
-
-  useEffect(() => {
-    const saved = window.localStorage.getItem(STORAGE_KEY);
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const nextDark = saved ? saved === 'dark' : prefersDark;
-    window.requestAnimationFrame(() => setDark(nextDark));
-    document.documentElement.dataset.theme = nextDark ? 'dark' : 'light';
-  }, []);
+  const dark = useSyncExternalStore(subscribe, isDark, () => false);
 
   function toggleTheme() {
-    const nextDark = !dark;
-    setDark(nextDark);
-    document.documentElement.dataset.theme = nextDark ? 'dark' : 'light';
-    window.localStorage.setItem(STORAGE_KEY, nextDark ? 'dark' : 'light');
+    const next = isDark() ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, next);
+    } catch {}
+    listeners.forEach((listener) => listener());
   }
 
   return (
@@ -33,7 +34,9 @@ export function ThemeToggle() {
       aria-label={t(dark ? 'toLight' : 'toDark')}
       title={t(dark ? 'light' : 'dark')}
     >
-      {dark ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
+      {/* 图标由 CSS 按 data-theme 切换，水合前后都显示正确图标。 */}
+      <Moon className="dark:hidden" size={16} aria-hidden="true" />
+      <Sun className="hidden dark:block" size={16} aria-hidden="true" />
     </button>
   );
 }

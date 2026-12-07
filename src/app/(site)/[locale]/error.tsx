@@ -15,7 +15,7 @@ export default function ErrorPage({ reset }: { reset: () => void }) {
         {t('connectionDescription')}
       </p>
       <button
-        className="button inline-flex items-center justify-center gap-[24px] min-h-[48px] p-[14px_23px] border border-transparent rounded-[7px] text-[14px] font-[600] [transition:background_0.2s,_transform_0.2s] button-primary bg-[var(--accent)] text-[color:#fff] [&:hover]:[filter:brightness(0.92)] [&:hover]:[transform:translateY(-2px)]"
+        className="button inline-flex items-center justify-center gap-[24px] min-h-[48px] p-[14px_23px] border border-transparent rounded-[7px] text-[14px] font-[600] [transition:background_0.2s,_transform_0.2s] button-primary bg-[var(--accent)] text-[color:var(--on-accent)] [&:hover]:[filter:brightness(0.92)] [&:hover]:[transform:translateY(-2px)]"
         onClick={reset}
       >
         {t('retry')}

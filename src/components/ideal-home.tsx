@@ -45,7 +45,7 @@ export function IdealHome() {
           priority
           sizes="100vw"
         />
-        <div className="shell w-[min(1200px,_calc(100%_-_96px))] mx-[auto] max-[760px]:w-[calc(100%_-_40px)] ideal-copy relative z-[2] pt-[92px] [&_h1]:text-[clamp(48px,_5.2vw,_78px)] [&_h1]:leading-[1.25] [&_h1]:tracking-[0.04em] [&_h1]:font-[700] [&_h1]:[margin:0] [&_h1]:max-w-[760px] [&_h1_span]:block [&_h1_span]:text-[color:#b51c26] max-[760px]:py-[32px] max-[760px]:[&_h1]:text-[42px]">
+        <div className="shell w-[min(1200px,_calc(100%_-_96px))] mx-[auto] max-[760px]:w-[calc(100%_-_40px)] ideal-copy relative z-[2] pt-[92px] [&_h1]:text-[clamp(48px,_5.2vw,_78px)] [&_h1]:leading-[1.25] [&_h1]:tracking-[0.04em] [&_h1]:font-[700] [&_h1]:[margin:0] [&_h1]:max-w-[760px] [&_h1_span]:block [&_h1_span]:text-[color:var(--accent)] max-[760px]:py-[32px] max-[760px]:[&_h1]:text-[42px]">
           <p className="ideal-motto text-[16px] tracking-[0.38em] mb-[24px] max-[760px]:text-[13px] max-[760px]:tracking-[0.22em]">
             {t('eyebrow')}
           </p>
@@ -58,14 +58,14 @@ export function IdealHome() {
           </p>
           <div className="ideal-actions flex flex-wrap gap-[16px] mt-[28px] [&_.button]:rounded-[5px] [&_.button]:min-h-[48px] [&_.button]:gap-[14px] [&_.button]:text-[17px]">
             <Link
-              className="button inline-flex items-center justify-center gap-[24px] min-h-[48px] p-[14px_23px] border border-transparent rounded-[7px] text-[14px] font-[600] [transition:background_0.2s,_transform_0.2s] button-primary bg-[var(--accent)] text-[color:#fff] [&:hover]:[filter:brightness(0.92)] [&:hover]:[transform:translateY(-2px)]"
+              className="button inline-flex items-center justify-center gap-[24px] min-h-[48px] p-[14px_23px] border border-transparent rounded-[7px] text-[14px] font-[600] [transition:background_0.2s,_transform_0.2s] button-primary bg-[var(--accent)] text-[color:var(--on-accent)] [&:hover]:[filter:brightness(0.92)] [&:hover]:[transform:translateY(-2px)]"
               href="/projects"
             >
               {t('primary')}
               <ArrowRight size={22} />
             </Link>
             <Link
-              className="button inline-flex items-center justify-center gap-[24px] min-h-[48px] p-[14px_23px] border rounded-[7px] text-[14px] font-[600] [transition:background_0.2s,_transform_0.2s] ideal-secondary border-[#4b4640] [background:rgba(255,_255,_255,_0.38)]"
+              className="button inline-flex items-center justify-center gap-[24px] min-h-[48px] p-[14px_23px] border rounded-[7px] text-[14px] font-[600] [transition:background_0.2s,_transform_0.2s] ideal-secondary border-[#4b4640] [background:rgba(255,_255,_255,_0.38)] dark:border-[var(--muted)] dark:[background:rgba(25,_26,_24,_0.45)]"
               href="/about"
             >
               {t('secondary')}
@@ -111,7 +111,7 @@ export function IdealHome() {
         ))}
       </section>
       <HomeRecentEntries />
-      <section className="ideal-principles py-[48px] [background:linear-gradient(90deg,_#f1eee5,_#faf8f1)] dark:[background:linear-gradient(90deg,_var(--paper),_var(--surface))] text-[color:var(--ink)] [border-top:1px_solid_var(--line)] [border-bottom:1px_solid_var(--line)] [&_h2]:text-[45px] [&_h2]:[border-left:5px_solid_#b51c26] dark:[&_h2]:border-[var(--accent)] [&_h2]:pl-[16px] max-[760px]:[&_h2]:text-[36px]">
+      <section className="ideal-principles py-[48px] [background:linear-gradient(90deg,_#f1eee5,_#faf8f1)] dark:[background:linear-gradient(90deg,_var(--paper),_var(--surface))] text-[color:var(--ink)] [border-top:1px_solid_var(--line)] [border-bottom:1px_solid_var(--line)] [&_h2]:text-[45px] [&_h2]:[border-left:5px_solid_var(--accent)] [&_h2]:pl-[16px] max-[760px]:[&_h2]:text-[36px]">
         <div className="shell w-[min(1200px,_calc(100%_-_96px))] mx-[auto] max-[760px]:w-[calc(100%_-_40px)] ideal-principles-inner grid [grid-template-columns:1fr_1.2fr] gap-[60px] [&_div]:[border-left:1px_solid_#a66c62] [&_div]:pl-[42px] [&_div]:grid [&_div]:gap-[14px] [&_div]:text-[18px] [&_div]:leading-[1.8] max-[760px]:[grid-template-columns:1fr] max-[760px]:gap-[24px] max-[760px]:[&_div]:pl-[20px]">
           <h2>{t('principles')}</h2>
           <div>

@@ -8,6 +8,7 @@ import { SiteFooter } from '@/components/site-footer';
 import { SiteAnalytics } from '@/components/site-analytics';
 import { hasLocale, locales, type Locale } from '@/i18n/routing';
 import { requiredEnv } from '@/lib/env';
+import { themeScript } from '@/lib/theme';
 import '@fontsource-variable/noto-serif-sc';
 import '@fontsource-variable/noto-serif-tc';
 import '@fontsource-variable/noto-serif-jp';
@@ -45,11 +46,19 @@ export default async function SiteLayout({ children, params }: Props) {
   const messages = await getMessages();
   const t = await getTranslations('common');
   return (
-    <html lang={locale} data-accent={settings.accent} data-scroll-behavior="smooth">
+    <html
+      lang={locale}
+      data-accent={settings.accent}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <NextIntlClientProvider messages={messages}>
           <a
-            className="skip-link fixed [top:-100px] [left:20px] z-[100] p-[12px] bg-[var(--ink)] [color:white] [&:focus]:[top:12px]"
+            className="skip-link fixed [top:-100px] [left:20px] z-[100] p-[12px] bg-[var(--ink)] text-[color:var(--paper)] [&:focus]:[top:12px]"
             href="#main"
           >
             {t('skipToContent')}

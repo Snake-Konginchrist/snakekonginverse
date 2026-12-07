@@ -40,12 +40,12 @@ export function EntryDetail({ entry }: { entry: Entry }) {
             height={cover.height ?? 800}
           />
         )}
-        <div className="prose max-w-[800px] [overflow-wrap:anywhere] text-[16px] leading-[2] [&_p]:[margin-block:1.2em] [&_ul]:[margin-block:1.2em] [&_ul]:list-disc [&_ul]:pl-[1.5em] [&_ol]:[margin-block:1.2em] [&_ol]:list-decimal [&_ol]:pl-[1.5em] [&_blockquote]:[margin-block:1.2em] [&_blockquote]:[border-left:3px_solid_var(--accent)] [&_blockquote]:pl-[24px] [&_blockquote]:text-[color:var(--muted)] [&_h2]:text-[28px] [&_h2]:[margin-block:1.8em_0.7em] [&_h3]:text-[22px] [&_h3]:[margin-block:1.5em_0.5em] [&_a]:text-[color:var(--accent)] [&_a]:underline [&_a]:[text-underline-offset:4px] [&_img]:max-w-[100%] [&_img]:h-[auto] [&_pre]:[overflow-x:auto] [&_pre]:p-[20px] [&_pre]:bg-[var(--ink)] [&_pre]:[color:white] [&_pre]:rounded-[8px] [&_code]:font-[family-name:var(--font-mono)] [&_code]:text-[0.85em]">
+        <div className="prose max-w-[800px] [overflow-wrap:anywhere] text-[16px] leading-[2] [&_p]:[margin-block:1.2em] [&_ul]:[margin-block:1.2em] [&_ul]:list-disc [&_ul]:pl-[1.5em] [&_ol]:[margin-block:1.2em] [&_ol]:list-decimal [&_ol]:pl-[1.5em] [&_blockquote]:[margin-block:1.2em] [&_blockquote]:[border-left:3px_solid_var(--accent)] [&_blockquote]:pl-[24px] [&_blockquote]:text-[color:var(--muted)] [&_h2]:text-[28px] [&_h2]:[margin-block:1.8em_0.7em] [&_h3]:text-[22px] [&_h3]:[margin-block:1.5em_0.5em] [&_a]:text-[color:var(--accent)] [&_a]:underline [&_a]:[text-underline-offset:4px] [&_img]:max-w-[100%] [&_img]:h-[auto] [&_pre]:[overflow-x:auto] [&_pre]:p-[20px] [&_pre]:bg-[var(--ink)] [&_pre]:text-[color:var(--paper)] [&_pre]:rounded-[8px] [&_code]:font-[family-name:var(--font-mono)] [&_code]:text-[0.85em]">
           <RichText data={entry.content} />
         </div>
         {entry.externalURL && (
           <a
-            className="button inline-flex items-center justify-center gap-[24px] min-h-[48px] p-[14px_23px] border border-transparent rounded-[7px] text-[14px] font-[600] [transition:background_0.2s,_transform_0.2s] button-primary bg-[var(--accent)] text-[color:#fff] [&:hover]:[filter:brightness(0.92)] [&:hover]:[transform:translateY(-2px)]"
+            className="button inline-flex items-center justify-center gap-[24px] min-h-[48px] p-[14px_23px] border border-transparent rounded-[7px] text-[14px] font-[600] [transition:background_0.2s,_transform_0.2s] button-primary bg-[var(--accent)] text-[color:var(--on-accent)] [&:hover]:[filter:brightness(0.92)] [&:hover]:[transform:translateY(-2px)]"
             href={entry.externalURL}
             target="_blank"
             rel="noreferrer"
