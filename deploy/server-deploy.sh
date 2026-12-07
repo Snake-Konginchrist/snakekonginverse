@@ -12,9 +12,9 @@ health=${5:?缺少本机健康检查地址}
 [[ $health =~ ^http://127\.0\.0\.1:[0-9]+/[a-zA-Z0-9/_-]+$ ]]
 [[ -d $app && -f $app/.env && -f $archive ]]
 
-# 保留最近版本，避免每次部署都永久占用服务器磁盘。
-release_retention=5
-backup_retention=7
+# 只保留线上版本及上一版用于回退；备份多留一份。未上线的失败目录在失败时即删除。
+release_retention=2
+backup_retention=3
 
 prune_old_directories() {
   local directory=$1
@@ -52,6 +52,30 @@ stamp="$(date -u +%Y%m%dT%H%M%SZ)-${revision:0:12}-$$"
 release="$root/releases/$stamp"
 backup="$root/backups/$stamp"
 mkdir -p "$release" "$backup/env"
+stopped=0
+migration_started=0
+finish() {
+  code=$?
+  (( code != 0 )) || return 0
+  if (( migration_started )); then
+    echo "部署失败，保留配置、数据库备份和发布目录：$backup" >&2
+    echo '迁移阶段已开始：不自动回退数据库或启动旧代码，请检查日志及备份。' >&2
+    return
+  fi
+  if (( stopped )); then
+    sudo -n /usr/bin/systemctl start "$service" || true
+  fi
+  # 未迁移、未切换的发布目录不会再用到，失败日志在 GitHub Actions；有数据库备份时保留备份。
+  rm -rf -- "$release"
+  if [[ -f $backup/database.dump ]]; then
+    rm -rf -- "$backup/r2-staging"
+    echo "部署失败，已清理未上线的发布目录，保留备份：$backup" >&2
+  else
+    rm -rf -- "$backup"
+    echo '部署失败，已清理未上线的发布目录和不完整备份，线上版本未改动。' >&2
+  fi
+}
+trap finish EXIT
 tar -xzf "$archive" -C "$release" --no-same-owner
 [[ -f $release/package.json && -f $release/deploy/runtime-config.mjs ]]
 # 所有实际环境文件均来自服务器；归档不能提供或覆盖这些配置。
@@ -81,20 +105,6 @@ done < <(find "$root/backups" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | s
 node deploy/runtime-config.mjs run "$app" exec node deploy/r2-storage.mjs backup \
   "$backup/r2-staging" ${previous_r2:+"$previous_r2"}
 
-stopped=0
-migration_started=0
-finish() {
-  code=$?
-  if (( code != 0 )); then
-    echo "部署失败，保留配置、数据库备份和发布目录：$backup" >&2
-    if (( stopped && !migration_started )); then
-      sudo -n /usr/bin/systemctl start "$service" || true
-    elif (( migration_started )); then
-      echo '迁移阶段已开始：不自动回退数据库或启动旧代码，请检查日志及备份。' >&2
-    fi
-  fi
-}
-trap finish EXIT
 sudo -n /usr/bin/systemctl stop "$service"
 stopped=1
 node deploy/runtime-config.mjs backup "$app" "$backup/database.dump"
@@ -131,6 +141,8 @@ for attempt in {1..30}; do
   if (( healthy )); then
     prune_old_directories "$root/releases" "$release_retention"
     prune_old_directories "$root/backups" "$backup_retention"
+    # 删除不再被任何项目引用的依赖包，避免每次升级依赖后旧包在服务器上累积。
+    pnpm store prune || echo 'pnpm store prune 未完成，不影响本次部署。' >&2
     echo "部署成功：$revision"
     exit 0
   fi
