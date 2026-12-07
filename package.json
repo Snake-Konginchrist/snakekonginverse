@@ -1,6 +1,6 @@
 {
   "name": "snakekonginverse",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "private": true,
   "scripts": {
     "dev": "node --env-file=.env scripts/next-runtime.mjs dev",
