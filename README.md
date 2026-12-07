@@ -119,7 +119,7 @@ CMS and novel integration checks create temporary database records and R2 object
 
 Adapt the example domains, paths, accounts, and bucket names to your environment. Media is persisted in R2; back up the database, media, and environment files together.
 
-`patches/payload@3.93.0.patch` fixes REST requests that omit a locale not receiving the default locale when content fallback is disabled. `pnpm install` applies it automatically. Verify the related regression checks when upgrading Payload before removing the patch.
+`patches/payload@3.94.2.patch` fixes REST requests that omit a locale not receiving the default locale when content fallback is disabled. `pnpm install` applies it automatically. Verify the related regression checks when upgrading Payload before removing the patch.
 
 ## Support
 

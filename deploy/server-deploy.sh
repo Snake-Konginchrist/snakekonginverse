@@ -66,7 +66,8 @@ pnpm install --frozen-lockfile
 node deploy/runtime-config.mjs run "$app" exec node deploy/r2-storage.mjs check
 pnpm exec next typegen
 pnpm check
-pnpm build
+# 类型检查已由上一步完成，构建时跳过重复检查以降低峰值内存。
+SKIP_BUILD_TYPECHECK=true pnpm build
 
 # R2 备份不依赖服务停止：先在服务运行时增量复制大部分对象，停服后只补齐期间新增的变化。
 previous_r2=''

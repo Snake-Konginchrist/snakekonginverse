@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
       { pathname: '/_next/static/media/**' },
     ],
   },
+  // 服务器部署在构建前已用 pnpm check 完成同一份类型检查；内存较小的服务器上构建再查一次会被 OOM 终止。
+  typescript: { ignoreBuildErrors: process.env.SKIP_BUILD_TYPECHECK === 'true' },
   poweredByHeader: false,
   skipProxyUrlNormalize: true,
 };

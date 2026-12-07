@@ -9,6 +9,8 @@
 - 按语言改写的页面返回 `Content-Language`；Nginx 示例配置为这些页面补充 `Vary: Accept-Language, Cookie`（Next.js 会覆盖应用内设置的 `Vary`）。更新服务器上的 Nginx 配置后生效。
 - 自动部署先在 GitHub Actions 运行无数据库检查，Pull Request 同样执行；R2 备份改为基于上一份备份的硬链接增量快照，并移到停机前完成，停机时只补齐差异。
 - 新增字数、限流、画稿可见性缓存与 R2 增量备份的单元测试，以及接口正文隐藏和语言响应头的浏览器测试。
+- 服务器部署构建时跳过与 `pnpm check` 重复的类型检查，避免小内存服务器在 `next build` 中被 OOM 终止。
+- 通过 pnpm 更新 Next.js 及其统计组件至 16.5.0、Payload CMS 及官方适配器至 3.94.2、next-intl 至 4.16.3、AWS S3 SDK 至 3.1185.0、Lucide 至 1.88.0、sharp 至 0.35.6、Playwright 至 1.65.2、Oxlint 至 1.96.0、Prettier 至 3.10.2，以及字体与类型包。GraphQL 保持在 Payload 兼容的 16.x。Payload 3.94.2 仍有未指定语言的 REST 请求不采用默认语言的问题，补丁随之迁移为 `patches/payload@3.94.2.patch`。
 
 ## 0.5.0 — 2026-11-11
 
