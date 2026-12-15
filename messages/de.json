@@ -358,6 +358,16 @@
       "description": "Eine KI-App zum Sprachenlernen mit Fotos, Geschichten und Dingen aus dem Alltag.",
       "meta": "flagsay.com"
     },
+    "waifu": {
+      "title": "Flagsay Waifu",
+      "description": "Eine KI-Freundin-App: per Text oder Stimme chatten und gemeinsame Erinnerungen sammeln.",
+      "meta": "flagsaywaifu.com"
+    },
+    "husbando": {
+      "title": "Flagsay Husbando",
+      "description": "KI-Romantik und interaktive Geschichten mit eigenen Figuren, Welten und verzweigten Handlungen, für Erwachsene.",
+      "meta": "flagsayhusbando.com"
+    },
     "era": {
       "title": "Era Workshop",
       "description": "Eine App für eigene Epochen und individuelle Datumsbezeichnungen.",

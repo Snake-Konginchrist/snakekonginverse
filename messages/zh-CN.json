@@ -358,6 +358,16 @@
       "description": "通过照片、故事和身边的事物学习语言的 AI 应用。",
       "meta": "flagsay.com"
     },
+    "waifu": {
+      "title": "Flagsay Waifu（彩旗说陪伴）",
+      "description": "用文字或语音聊天、积累共同记忆的 AI 女友应用。",
+      "meta": "flagsaywaifu.com"
+    },
+    "husbando": {
+      "title": "Flagsay Husbando（彩旗说恋境）",
+      "description": "支持原创角色、世界观和剧情分支的 AI 恋爱与互动文游，面向成年用户。",
+      "meta": "flagsayhusbando.com"
+    },
     "era": {
       "title": "Era Workshop（纪元工坊）",
       "description": "自定义纪元和日期命名的 App。",

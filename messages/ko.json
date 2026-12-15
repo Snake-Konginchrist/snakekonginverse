@@ -358,6 +358,16 @@
       "description": "사진, 이야기와 일상의 사물로 언어를 배우는 AI 앱.",
       "meta": "flagsay.com"
     },
+    "waifu": {
+      "title": "Flagsay Waifu",
+      "description": "텍스트나 음성으로 대화하며 함께한 기억을 쌓아 가는 AI 여자친구 앱.",
+      "meta": "flagsaywaifu.com"
+    },
+    "husbando": {
+      "title": "Flagsay Husbando",
+      "description": "오리지널 캐릭터와 세계관, 분기형 스토리를 지원하는 성인 이용자 대상 AI 연애·인터랙티브 픽션 앱.",
+      "meta": "flagsayhusbando.com"
+    },
     "era": {
       "title": "Era Workshop",
       "description": "나만의 기원과 날짜 표기법을 설정하는 앱.",

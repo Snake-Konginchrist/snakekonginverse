@@ -358,6 +358,16 @@
       "description": "An AI app for learning languages through photos, stories and everyday things.",
       "meta": "flagsay.com"
     },
+    "waifu": {
+      "title": "Flagsay Waifu",
+      "description": "An AI girlfriend app: chat by text or voice and build shared memories.",
+      "meta": "flagsaywaifu.com"
+    },
+    "husbando": {
+      "title": "Flagsay Husbando",
+      "description": "AI romance and interactive fiction with original characters, worlds and branching stories, for adults.",
+      "meta": "flagsayhusbando.com"
+    },
     "era": {
       "title": "Era Workshop",
       "description": "An app for custom eras and date naming.",

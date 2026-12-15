@@ -358,6 +358,16 @@
       "description": "Una aplicación de IA para aprender idiomas con fotos, historias y cosas cotidianas.",
       "meta": "flagsay.com"
     },
+    "waifu": {
+      "title": "Flagsay Waifu",
+      "description": "Una aplicación de novia con IA: conversa por texto o voz y crea recuerdos compartidos.",
+      "meta": "flagsaywaifu.com"
+    },
+    "husbando": {
+      "title": "Flagsay Husbando",
+      "description": "Romance con IA y ficción interactiva con personajes originales, mundos e historias ramificadas, para adultos.",
+      "meta": "flagsayhusbando.com"
+    },
     "era": {
       "title": "Era Workshop",
       "description": "Una aplicación para crear eras y nombres de fechas personalizados.",

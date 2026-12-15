@@ -358,6 +358,16 @@
       "title": "Flagsay",
       "meta": "flagsay.com"
     },
+    "waifu": {
+      "title": "Flagsay Waifu",
+      "description": "用文字或語音聊天、累積共同記憶的 AI 女友應用。",
+      "meta": "flagsaywaifu.com"
+    },
+    "husbando": {
+      "title": "Flagsay Husbando",
+      "description": "支援原創角色、世界觀和劇情分支的 AI 戀愛與互動文字遊戲，面向成年使用者。",
+      "meta": "flagsayhusbando.com"
+    },
     "era": {
       "description": "自訂紀元和日期命名的 App。",
       "title": "Era Workshop",

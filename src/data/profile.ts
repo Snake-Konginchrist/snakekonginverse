@@ -6,6 +6,8 @@ export type DirectoryItem = {
 
 export const profileProducts: DirectoryItem[] = [
   { key: 'flagsay', href: 'https://flagsay.com' },
+  { key: 'waifu', href: 'https://flagsaywaifu.com' },
+  { key: 'husbando', href: 'https://flagsayhusbando.com' },
   { key: 'era', href: 'https://eraworkshop.com' },
   { key: 'gourmet', href: 'https://gourmetlens.cn' },
   { key: 'mosaic', href: 'https://rectmosaic.skstudio.cn' },

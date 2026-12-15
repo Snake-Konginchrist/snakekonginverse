@@ -358,6 +358,16 @@
       "title": "Flagsay",
       "meta": "flagsay.com"
     },
+    "waifu": {
+      "title": "Flagsay Waifu",
+      "description": "テキストや音声で会話し、思い出を重ねていく AI 彼女アプリ。",
+      "meta": "flagsaywaifu.com"
+    },
+    "husbando": {
+      "title": "Flagsay Husbando",
+      "description": "オリジナルキャラクター、世界観、分岐する物語を楽しむ、成人向けの AI 恋愛・インタラクティブ小説アプリ。",
+      "meta": "flagsayhusbando.com"
+    },
     "era": {
       "description": "独自の紀元や日付の呼び方を設定できるアプリ。",
       "title": "Era Workshop",
