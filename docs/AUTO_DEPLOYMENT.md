@@ -1,6 +1,6 @@
 # GitHub Actions 自动部署
 
-推送到 `main` 后，GitHub Actions 通过 SSH 部署该提交。也可以在 Actions 页面手动运行。
+推送到 `main` 后，GitHub Actions 检查并构建该提交，再通过 SSH 将构建产物部署到服务器。服务器不执行构建，部署不会因构建占满内存而影响线上网站。也可以在 Actions 页面手动运行。
 原生 Node.js、PostgreSQL、Nginx 和 systemd 部署保持不变。
 首次配置尚未填入 `DEPLOY_SERVICE` 和 `DEPLOY_HEALTH_URL` 时，部署任务会跳过；服务器准备完成后再填写并手动触发首轮部署。
 
@@ -41,14 +41,15 @@ ubuntu ALL=(root) NOPASSWD: /usr/bin/systemctl stop snakekonginverse.service, /u
 
 在仓库 Settings → Secrets and variables → Actions 配置以下 Variables：
 
-| 名称                | 含义 / 示例                                  |
-| ------------------- | -------------------------------------------- |
-| `DEPLOY_HOST`       | 实际服务器 IP 或域名                         |
-| `DEPLOY_PORT`       | SSH 实际端口，例如 `22`                      |
-| `DEPLOY_USER`       | SSH 登录用户，与 systemd 的 User 相同        |
-| `DEPLOY_PATH`       | `/var/www/snakekonginverse`                  |
-| `DEPLOY_SERVICE`    | `snakekonginverse.service`                   |
-| `DEPLOY_HEALTH_URL` | `http://127.0.0.1:3000/`，按实际监听端口修改 |
+| 名称                   | 含义 / 示例                                              |
+| ---------------------- | -------------------------------------------------------- |
+| `DEPLOY_HOST`          | 实际服务器 IP 或域名                                     |
+| `DEPLOY_PORT`          | SSH 实际端口，例如 `22`                                  |
+| `DEPLOY_USER`          | SSH 登录用户，与 systemd 的 User 相同                    |
+| `DEPLOY_PATH`          | `/var/www/snakekonginverse`                              |
+| `DEPLOY_SERVICE`       | `snakekonginverse.service`                               |
+| `DEPLOY_HEALTH_URL`    | `http://127.0.0.1:3000/`，按实际监听端口修改             |
+| `NEXT_PUBLIC_SITE_URL` | 网站公开地址，构建时写入产物，须与服务器 `.env` 完全一致 |
 
 再配置两个 Secrets：
 
@@ -64,9 +65,9 @@ ubuntu ALL=(root) NOPASSWD: /usr/bin/systemctl stop snakekonginverse.service, /u
 ## 每次部署过程
 
 1. GitHub Actions 先运行 `check.yml`：安装锁定依赖，执行 `pnpm check` 与 `pnpm format:check`，不需要数据库或 R2。检查失败时不会连接服务器。Pull Request 也会运行同一检查。
-2. 上传该提交的代码归档；GitHub 与服务器分别限制并发部署。
+2. GitHub Actions 使用占位的数据库、Payload 与 R2 配置执行 `pnpm build`（构建不连接这些服务），再上传该提交的代码归档与 `.next` 构建产物（不含缓存）；GitHub 与服务器分别限制并发部署。
 3. 将服务器现有 `.env`、`.env.*` 复制到私有备份及新发布目录；不覆盖原文件。
-4. 在新目录安装锁定依赖，预检 R2 连接，生成 Next.js 类型并执行 `pnpm check` 和 `pnpm build`，此时原服务继续运行。
+4. 在新目录安装锁定依赖，预检 R2 连接，解压构建产物并核对站点地址，此时原服务继续运行。
 5. 服务仍在运行时增量备份 R2：未变化的对象从上一份完整备份硬链接，只下载新增或变化的对象。
 6. 停止服务，备份数据库，再以刚才的 R2 备份为基础补齐停机前新增的对象，执行生产迁移和幂等初始化。停机时间不再随媒体总量增长。
 7. 原子切换 `.deploy/current`，启动服务并检查本机页面返回 HTTP 200。

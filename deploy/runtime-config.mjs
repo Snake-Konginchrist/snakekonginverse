@@ -1,5 +1,6 @@
 import { createRequire } from 'node:module';
 import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { requireR2Settings } from '../src/lib/r2-config.mjs';
 
 const require = createRequire(`${process.cwd()}/package.json`);
@@ -26,6 +27,11 @@ if (process.argv[2] === 'backup') {
   );
   if (result.error) throw result.error;
   process.exitCode = result.status ?? 1;
+} else if (process.argv[2] === 'check-build') {
+  // 站点地址在构建时写入产物，必须与服务器运行配置一致。
+  const built = readFileSync('.next/DEPLOY_SITE_URL', 'utf8').trim();
+  if (built !== process.env.NEXT_PUBLIC_SITE_URL.trim())
+    throw new Error('构建产物的 NEXT_PUBLIC_SITE_URL 与服务器 .env 不一致。');
 } else if (process.argv[2] === 'run') {
   const result = spawnSync('pnpm', process.argv.slice(4), {
     env: process.env,

@@ -26,6 +26,28 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # 构建在 GitHub 完成，避免耗尽服务器内存拖垮线上网站。构建不连接数据库或 R2，
+      # 占位值只用于通过启动检查，不会写入产物；真实密钥始终只在服务器 .env 中。
+      - name: Build
+        env:
+          NODE_ENV: production
+          SKIP_BUILD_TYPECHECK: 'true'
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+          DATABASE_URL: postgresql://build:build@127.0.0.1:1/build
+          PAYLOAD_SECRET: build-only-placeholder
+          R2_BUCKET: build
+          R2_ENDPOINT: https://build.invalid
+          R2_ACCESS_KEY_ID: build
+          R2_SECRET_ACCESS_KEY: build
+        run: |
+          pnpm build
+          printf '%s\n' "$NEXT_PUBLIC_SITE_URL" > .next/DEPLOY_SITE_URL
       - name: Deploy over SSH
         env:
           DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}

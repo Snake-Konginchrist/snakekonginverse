@@ -13,6 +13,8 @@ done
 [[ $DEPLOY_HEALTH_URL =~ ^http://127\.0\.0\.1:[0-9]+/[a-zA-Z0-9/_-]+$ ]]
 [[ $GITHUB_SHA =~ ^[a-f0-9]{40}$ ]]
 
+[[ -s .next/BUILD_ID && -s .next/DEPLOY_SITE_URL ]] || { echo '缺少构建产物，请先执行 pnpm build。' >&2; exit 1; }
+
 umask 077
 local_tmp=$(mktemp -d)
 remote_tmp=''
@@ -34,8 +36,9 @@ ssh-keygen -y -f "$local_tmp/key" > /dev/null
 remote_tmp=$(ssh "${ssh_args[@]}" "$target" 'umask 077; mktemp -d /tmp/snakeverse-deploy.XXXXXXXX')
 [[ $remote_tmp =~ ^/tmp/snakeverse-deploy\.[a-zA-Z0-9]+$ ]]
 git archive --format=tar "$GITHUB_SHA" | gzip > "$local_tmp/source.tar.gz"
+tar --exclude=.next/cache -czf "$local_tmp/build.tar.gz" .next
 scp -i "$local_tmp/key" -P "$DEPLOY_PORT" -o BatchMode=yes \
   -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$local_tmp/known_hosts" \
-  "$local_tmp/source.tar.gz" deploy/server-deploy.sh "$target:$remote_tmp/"
+  "$local_tmp/source.tar.gz" "$local_tmp/build.tar.gz" deploy/server-deploy.sh "$target:$remote_tmp/"
 ssh "${ssh_args[@]}" "$target" \
-  "bash '$remote_tmp/server-deploy.sh' '$remote_tmp/source.tar.gz' '$DEPLOY_PATH' '$DEPLOY_SERVICE' '$GITHUB_SHA' '$DEPLOY_HEALTH_URL'"
+  "bash '$remote_tmp/server-deploy.sh' '$remote_tmp/source.tar.gz' '$DEPLOY_PATH' '$DEPLOY_SERVICE' '$GITHUB_SHA' '$DEPLOY_HEALTH_URL' '$remote_tmp/build.tar.gz'"

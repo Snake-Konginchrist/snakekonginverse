@@ -6,11 +6,12 @@ app=${2:?缺少网站目录}
 service=${3:?缺少服务名}
 revision=${4:?缺少提交版本}
 health=${5:?缺少本机健康检查地址}
+build=${6:?缺少构建产物归档}
 [[ $app =~ ^/[a-zA-Z0-9_./-]+$ && $app != / && $app != *..* ]]
 [[ $service =~ ^[a-zA-Z0-9_-]+(\.service)?$ ]]
 [[ $revision =~ ^[a-f0-9]{40}$ ]]
 [[ $health =~ ^http://127\.0\.0\.1:[0-9]+/[a-zA-Z0-9/_-]+$ ]]
-[[ -d $app && -f $app/.env && -f $archive ]]
+[[ -d $app && -f $app/.env && -f $archive && -f $build ]]
 
 # 只保留线上版本及上一版用于回退；备份多留一份。未上线的失败目录在失败时即删除。
 release_retention=2
@@ -88,10 +89,10 @@ export NODE_ENV=production
 cd "$release"
 pnpm install --frozen-lockfile
 node deploy/runtime-config.mjs run "$app" exec node deploy/r2-storage.mjs check
-pnpm exec next typegen
-pnpm check
-# 类型检查已由上一步完成，构建时跳过重复检查以降低峰值内存。
-SKIP_BUILD_TYPECHECK=true pnpm build
+# 检查与构建已在 GitHub Actions 完成；服务器内存较小，不在此构建，以免拖垮线上服务。
+tar -xzf "$build" -C "$release" --no-same-owner
+[[ -s $release/.next/BUILD_ID ]]
+node deploy/runtime-config.mjs check-build
 
 # R2 备份不依赖服务停止：先在服务运行时增量复制大部分对象，停服后只补齐期间新增的变化。
 previous_r2=''
