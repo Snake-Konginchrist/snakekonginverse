@@ -121,7 +121,7 @@ CMS 与小说集成验证会写入临时数据库记录及 R2 对象，并在结
 
 ## 支持作者
 
-如果这个项目对你有所帮助，欢迎通过 [Ko-fi](https://ko-fi.com/snake_konginchrist) 或 [Buy Me a Coffee](https://www.buymeacoffee.com/snakekongin) 支持后续开发与创作。
+如果这个项目对你有所帮助，欢迎通过 [Ko-fi](https://ko-fi.com/snakekongin) 或 [Buy Me a Coffee](https://www.buymeacoffee.com/snakekongin) 支持后续开发与创作。
 
 ## 星标历史
 

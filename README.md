@@ -123,7 +123,7 @@ Adapt the example domains, paths, accounts, and bucket names to your environment
 
 ## Support
 
-If this project is useful to you, consider supporting its development and creative work through [Ko-fi](https://ko-fi.com/snake_konginchrist) or [Buy Me a Coffee](https://www.buymeacoffee.com/snakekongin).
+If this project is useful to you, consider supporting its development and creative work through [Ko-fi](https://ko-fi.com/snakekongin) or [Buy Me a Coffee](https://www.buymeacoffee.com/snakekongin).
 
 ## Star history
 
